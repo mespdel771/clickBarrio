@@ -8,14 +8,14 @@
             Guía de Uso de ClickBarrio por Perfiles
         </h2>
         <p style="color: #4b5563;">
-            Consulta el funcionamiento completo de la plataforma según tu perfil de acceso y las cuentas disponibles para pruebas.
+            Consulta el funcionamiento completo de la plataforma según tu perfil de acceso.
         </p>
     </div>
 
     {{-- Botones de navegación rápida por sección --}}
     <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 1rem;">
-        <a href="#acceso-cuentas" class="boton-volver" style="text-decoration: none;">
-            🔑 Acceso y Cuentas
+        <a href="#acceso-perfiles" class="boton-volver" style="text-decoration: none;">
+            🔑 Acceso y Perfiles
         </a>
         <a href="#perfil-cliente" class="boton-guardar" style="text-decoration: none;">
             🛒 Perfil Cliente
@@ -28,10 +28,10 @@
         </a>
     </div>
 
-    {{-- SECCIÓN 1: ACCESO Y USUARIOS DE PRUEBA --}}
-    <section id="acceso-cuentas" style="margin-bottom: 2rem; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff;">
+    {{-- SECCIÓN 1: ACCESO Y PERFILES DE USUARIO --}}
+    <section id="acceso-perfiles" style="margin-bottom: 2rem; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 12px; background: #ffffff;">
         <h3 style="margin-top: 0; color: #111827;">
-            1. Acceso a la aplicación y cuentas de demostración
+            1. Acceso a la aplicación y roles disponibles
         </h3>
         <p style="color: #374151; line-height: 1.6;">
             Desde la portada pública cualquier visitante puede consultar la presentación de la plataforma. Para explorar el catálogo completo, realizar reservas o administrar comercios es necesario iniciar sesión o crear una cuenta nueva desde <strong>Registrarse</strong>.
@@ -42,29 +42,21 @@
                 <thead>
                     <tr>
                         <th>Perfil</th>
-                        <th>Correo electrónico</th>
-                        <th>Contraseña</th>
-                        <th>Funcionalidades principales</th>
+                        <th>Alcance y funcionalidades principales</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Administrador</strong></td>
-                        <td><code>admin@gmail.com</code></td>
-                        <td><code>password</code></td>
-                        <td>Control global de usuarios, asignación de gestores, categorías, tiendas, catálogo general y reservas.</td>
+                        <td><strong>Cliente (Usuario)</strong></td>
+                        <td>Navegación por tiendas y categorías, carrito multi-tienda, confirmación de reservas y descarga de comprobantes en PDF.</td>
                     </tr>
                     <tr>
                         <td><strong>Gestor de Tienda</strong></td>
-                        <td><code>gestor1@gmail.com</code></td>
-                        <td><code>password</code></td>
                         <td>Gestión del catálogo, precios, stock, pedidos e ingresos de su tienda o tiendas asignadas.</td>
                     </tr>
                     <tr>
-                        <td><strong>Cliente (Usuario)</strong></td>
-                        <td><code>usuario@gmail.com</code></td>
-                        <td><code>password</code></td>
-                        <td>Navegación por tiendas y categorías, carrito multi-tienda, reservas y descarga de comprobantes PDF.</td>
+                        <td><strong>Administrador</strong></td>
+                        <td>Control global de usuarios, asignación de gestores, categorías, tiendas, catálogo general, reservas e ingresos.</td>
                     </tr>
                 </tbody>
             </table>
