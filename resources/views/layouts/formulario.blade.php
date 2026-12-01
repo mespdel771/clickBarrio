@@ -28,13 +28,11 @@
     {{-- Cabecera principal --}}
     <div class="cabecera-formulario">
 
-        {{-- Zona izquierda: logotipo  y nombre del proyecto --}}
+        {{-- Zona izquierda: logotipo y nombre del proyecto --}}
         <div class="cabecera-izquierda">
             <div class="logo-container">
-                
-                <img src="{{ asset('imagen/logo.png') }}" alt="Logotipo Las Tiendas del Barrio" 
-                 style="width: 180px !important; height: 80px !important; display: block; object-fit: contain;">
-
+                <img src="{{ asset('imagen/logo.png') }}" alt="Logotipo Las Tiendas del Barrio"
+                     style="width: 180px !important; height: 80px !important; display: block; object-fit: contain;">
             </div>
 
             <span class="nombre-proyecto">
@@ -46,7 +44,8 @@
         <h1 class="titulo-formulario">
             {{ $titulo ?? 'Gestión' }}
         </h1>
-        {{-- Zona derecha: acceso al carrito y enlace al panel principal --}}
+
+        {{-- Zona derecha: acceso al carrito, ayuda en línea y enlace al panel principal --}}
         <div class="cabecera-acciones">
 
             {{-- Acceso directo al carrito (solo usuarios con rol cliente) --}}
@@ -61,10 +60,21 @@
                 @endif
             @endauth
 
-            {{-- Enlace directo al Panel de Control (evita bucles en el historial del navegador) --}}
-            <a href="{{ route('dashboard') }}" class="boton-volver">
-                ← Panel de Control
+            {{-- Enlace siempre visible a la ayuda en línea --}}
+            <a href="{{ route('ayuda.index') }}" class="boton-volver">
+                Ayuda
             </a>
+
+            {{-- Enlace directo al Panel de Control o portada según sesión --}}
+            @auth
+                <a href="{{ route('dashboard') }}" class="boton-volver">
+                    ← Panel de Control
+                </a>
+            @else
+                <a href="{{ url('/') }}" class="boton-volver">
+                    ← Inicio
+                </a>
+            @endauth
         </div>
 
     </div>

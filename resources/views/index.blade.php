@@ -45,9 +45,10 @@
 
         {{-- Enlace directo al centro de ayuda en línea --}}
         <div style="margin-top: 1.25rem;">
-            <a href="{{ route('ayuda.index') }}" style="color: #2563eb; text-decoration: underline; font-weight: 600;">
-                ❓ Ayuda y Guía de Uso
-            </a>
+                     <a href="{{ route('ayuda.index') }}" style="color: #2563eb; text-decoration: underline; font-weight: 600;">
+              Ayuda y Guía de Uso
+          </a>
+
         </div>
 
     </div>

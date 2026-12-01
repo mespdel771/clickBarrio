@@ -116,9 +116,9 @@
         </h1>
 
         <div class="acciones-usuario">
-            <a href="{{ route('ayuda.index') }}" class="boton-secundario">
-                ❓ Ayuda
-            </a>
+                      <a href="{{ route('ayuda.index') }}" style="color: #2563eb; text-decoration: underline; font-weight: 600;">
+              Ayuda y Guía de Uso
+          </a>
 
             <a href="{{ route('profile.edit') }}" class="boton-secundario boton-perfil">
                 👤 Perfil
