@@ -20,16 +20,36 @@
         Productos
     </h2>
 
+    {{-- Filtro por categoría antes de paginar --}}
+    @if(isset($categorias) && $categorias->count())
+        <form method="GET" action="{{ route('productos.index') }}" style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <label for="filtro-categoria" style="font-weight: 600;">
+                Filtrar por categoría:
+            </label>
+
+            <select id="filtro-categoria" name="categoria" onchange="this.form.submit()" style="padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid #d1d5db;">
+                <option value="">Todas las categorías</option>
+                @foreach($categorias as $cat)
+                    <option value="{{ $cat->id }}" {{ request('categoria') == $cat->id ? 'selected' : '' }}>
+                        {{ $cat->denominacion }}
+                    </option>
+                @endforeach
+            </select>
+
+            @if(request('categoria'))
+                <a href="{{ route('productos.index') }}" class="boton-volver">
+                    Limpiar filtro
+                </a>
+            @endif
+        </form>
+    @endif
+
     {{-- Sección para el gestor (o usuarios con tiendas asignadas) --}}
     @if(auth()->user()->hasRole('gestor') || (isset($tiendas) && $tiendas->count()))
 
-        <h2 class="titulo-categoria">
-            Productos
-        </h2>
-
         {{-- Listado de tiendas gestionadas por el usuario actual --}}
         @if(isset($tiendas) && $tiendas->count())
-            <div class="tiendas-gestor">
+            <div class="tiendas-gestor" style="margin-bottom: 1rem;">
                 <strong>
                     Tiendas:
                 </strong>
@@ -46,12 +66,13 @@
             </div>
         @endif
 
-               {{-- Tabla de productos actualmente activos en las tiendas del gestor --}}
+        {{-- Tabla de productos actualmente activos en las tiendas del gestor --}}
         <div class="tabla-contenedor">
             <table class="tabla-crud">
                 <thead>
                     <tr>
                         <th>Producto</th>
+                        <th>Categoría</th>
                         <th>Imagen</th>
                         <th>Stock</th>
                         <th>Precio</th>
@@ -67,9 +88,13 @@
                             </td>
 
                             <td>
+                                {{ $producto->categoria->denominacion ?? 'Sin categoría' }}
+                            </td>
+
+                            <td>
                                 @if($producto->imagen && file_exists(public_path('storage/' . $producto->imagen)))
                                     <img src="{{ asset('storage/' . $producto->imagen) }}"
-                                         alt=""
+                                         alt="{{ $producto->denominacion }}"
                                          style="
                                             width:80px;
                                             height:80px;
@@ -105,7 +130,7 @@
                                 @endforelse
                             </td>
 
-                                                      <td class="acciones-tabla">
+                            <td class="acciones-tabla">
                                 <a href="{{ route('productos.edit', $producto) }}" class="boton-editar">
                                     Editar
                                 </a>
@@ -123,12 +148,10 @@
                                     </button>
                                 </form>
                             </td>
-
-
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5">
+                            <td colspan="6">
                                 No tienes productos en tus tiendas
                             </td>
                         </tr>
@@ -171,14 +194,13 @@
                             <td>
                                 @if($producto->imagen && \Illuminate\Support\Facades\Storage::disk('public')->exists($producto->imagen))
                                     <img src="{{ asset('storage/' . $producto->imagen) }}"
-                                    alt="{{ $producto->denominacion }}"
-                                    style="width:80px; height:80px; object-fit:cover; border-radius:8px;">
+                                         alt="{{ $producto->denominacion }}"
+                                         style="width:80px; height:80px; object-fit:cover; border-radius:8px;">
                                 @else
                                     <span>
-                                     Sin imagen
+                                        Sin imagen
                                     </span>
-                                 @endif
-
+                                @endif
                             </td>
 
                             <td>
@@ -187,7 +209,7 @@
                                 </a>
                             </td>
                         </tr>
-                                    @empty
+                    @empty
                         <tr>
                             <td colspan="3">
                                 No hay productos disponibles
@@ -198,12 +220,12 @@
             </table>
         </div>
 
-    {{-- Sección par el rol administrador --}}
+    {{-- Sección para el rol administrador --}}
     @elseif(auth()->user()->hasRole('administrador'))
 
         {{-- Cuadrícula completa de productos con opciones de edición y borrado --}}
         <div class="catalogo-productos">
-            @foreach($productos as $producto)
+            @forelse($productos as $producto)
                 <article class="producto-catalogo">
                     @if($producto->imagen && \Illuminate\Support\Facades\Storage::disk('public')->exists($producto->imagen))
                         <img src="{{ asset('storage/'.$producto->imagen) }}"
@@ -211,162 +233,11 @@
                              style="
                                 width:120px;
                                 height:120px;
-                                object-fit:cover;
-                                border-radius:12px;
-                             ">
-                    @else
-                        <div style="
-                            width:120px;
-                            height:120px;
-                            border-radius:12px;
-                            background:#f3f4f6;
-                            color:#6b7280;
-                            display:flex;
-                            align-items:center;
-                            justify-content:center;
-                            font-size:13px;
-                            margin: 0 auto;
-                        ">
-                            Sin imagen
-                        </div>
-                    @endif
+object-fit:cover;
+border-radius:12px;
+">
+@else
 
-                    <h3>
-                        {{ $producto->denominacion }}
-                    </h3>
+Sin imagen
 
-                    <div style="margin-top:10px;">
-                        <a href="{{ route('productos.edit', $producto) }}" class="boton-editar">
-                            Editar
-                        </a>
-
-                        {{-- Formulario de eliminación directa de producto --}}
-                        <form action="{{ route('productos.destroy', $producto) }}"
-                              method="POST"
-                              style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-
-                            <button type="submit"
-                                    class="boton-eliminar"
-                                    onclick="return confirm('¿Eliminar producto?')">
-                                Eliminar
-                            </button>
-                        </form>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-
-        {{-- Paginación del catálogo para administrador --}}
-        @if($productos instanceof \Illuminate\Pagination\LengthAwarePaginator && $productos->hasPages())
-            <div class="paginacion">
-                {{ $productos->links('vendor.pagination.custom') }}
-            </div>
-        @endif
-
-    {{-- Sección para el rol usuario --}}
-    @else
-
-        @php
-            // Agrupa los productos paginados por el nombre de su categoría
-            $productosAgrupados = $productos
-                ->getCollection()
-                ->groupBy(fn($p) => $p->categoria->denominacion ?? 'Sin categoría');
-        @endphp
-
-        {{-- Recorre cada categoría y muestra los productos junto con sus tiendas, stock y precios --}}
-        @foreach($productosAgrupados as $categoria => $grupo)
-            <section class="catalogo-categoria">
-                <h3 class="titulo-categoria">
-                    {{ $categoria }}
-                </h3>
-
-                @foreach($grupo as $producto)
-                    <article class="producto-catalogo" style="display:flex; align-items:flex-start; gap:1.25rem; padding:1.25rem; border:1px solid #e5e7eb; border-radius:12px; background:#ffffff; margin-bottom:1rem; flex-wrap:wrap;">
-                        {{-- Imagen del producto o marcador 'Sin imagen' si no existe el archivo físico --}}
-                        @if($producto->imagen && \Illuminate\Support\Facades\Storage::disk('public')->exists($producto->imagen))
-                            <img src="{{ asset('storage/' . $producto->imagen) }}"
-                                 alt="{{ $producto->denominacion }}"
-                                 style="
-                                    width:120px;
-                                    height:120px;
-                                    object-fit:cover;
-                                    border-radius:12px;
-                                    flex-shrink:0;
-                                 ">
-                        @else
-                            <div style="
-                                width:120px;
-                                height:120px;
-                                border-radius:12px;
-                                background:#f3f4f6;
-                                color:#6b7280;
-                                display:flex;
-                                align-items:center;
-                                justify-content:center;
-                                font-size:13px;
-                                flex-shrink:0;
-                            ">
-                                Sin imagen
-                            </div>
-                        @endif
-
-                        {{-- Nombre del producto y desglose de establecimientos activos con stock --}}
-                        <div style="flex:1; min-width:240px;">
-                            <h3 style="margin:0 0 0.75rem 0; color:#1f2937; font-size:1.2rem;">
-                                {{ $producto->denominacion }}
-                            </h3>
-
-                            <div class="tiendas-producto">
-                                @foreach($producto->stocks as $stock)
-                                    @continue(!$stock->tienda)
-                                    <div class="tienda-producto" style="margin-bottom:0.75rem; padding:0.75rem; background:#f9fafb; border-radius:8px;">
-                                        <div class="tienda-nombre" style="color:#111827; font-weight:600;">
-                                            🏪 {{ $stock->tienda->nombre }}
-                                        </div>
-
-                                        <div class="tienda-info" style="color:#374151; margin:0.35rem 0;">
-                                            Stock:
-                                            <strong>
-                                                {{ $stock->stock }} unidades
-                                            </strong>
-
-                                            &nbsp; | &nbsp;
-
-                                            Precio:
-                                            <strong>
-                                                {{ number_format(
-                                                    optional(
-                                                        $producto->precios
-                                                        ->where('tienda_id', $stock->tienda_id)
-                                                        ->first()
-                                                    )->precio ?? 0,
-                                                    2
-                                                ) }} €
-                                            </strong>
-                                        </div>
-
-                                        <a href="{{ route('tiendas.show', $stock->tienda_id) }}"
-                                           class="boton-tienda">
-                                            Ver tienda
-                                        </a>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </article>
-                @endforeach
-            </section>
-        @endforeach
-
-        {{-- Paginación del catálogo público para clientes --}}
-        @if($productos instanceof \Illuminate\Pagination\LengthAwarePaginator && $productos->hasPages())
-            <div class="paginacion">
-                {{ $productos->links('vendor.pagination.custom') }}
-            </div>
-        @endif
-
-    @endif
-
-@endsection
+@endif

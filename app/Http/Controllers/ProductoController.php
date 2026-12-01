@@ -29,13 +29,13 @@ class ProductoController extends Controller
      *
      * @return View
      */
-    public function index(): View
+       public function index(Request $request): View
     {
-        // Obtiene el usuario autentificado.
         $user = auth()->user();
         $tiendas = collect();
+        $categoriaId = $request->input('categoria');
+        $categorias = Categoria::orderBy('denominacion')->get();
 
-              // Comprueba si el usuario tiene tiendas asignadas en la BD
         $userIdClean = intval($user->id);
         $tieneTiendasGestor = Tienda::where('user_id', $userIdClean)->exists();
 
@@ -46,78 +46,76 @@ class ProductoController extends Controller
                 'stocks.tienda',
                 'precios.tienda',
             ])
+            ->when($categoriaId, fn ($q) => $q->where('categoria_id', $categoriaId))
             ->orderBy('denominacion')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
             $productosDisponibles = collect();
         }
-            // Gestor (carga todas las tiendas asignadas al gestor)
-     elseif ($tieneTiendasGestor || $user->hasRole('gestor')) {
-         // Obtiene todas las tiendas activas asignadas a este gestor
-         $tiendas = Tienda::where('user_id', $userIdClean)
-             ->orderBy('nombre')
-             ->get();
+        // Gestor
+        elseif ($tieneTiendasGestor || $user->hasRole('gestor')) {
+            $tiendas = Tienda::where('user_id', $userIdClean)
+                ->orderBy('nombre')
+                ->get();
 
-         $idsTiendasGestor = $tiendas->pluck('id')->toArray();
+            $idsTiendasGestor = $tiendas->pluck('id')->toArray();
 
-         // Búsqueda de los IDs de los productos que tienen precio en cualquiera de sus tiendas
-         $idsProductosEnMisTiendas = !empty($idsTiendasGestor)
-             ? DB::table('precios')
-                 ->whereIn('tienda_id', $idsTiendasGestor)
-                 ->pluck('producto_id')
-                 ->unique()
-                 ->toArray()
-             : [];
+            $idsProductosEnMisTiendas = !empty($idsTiendasGestor)
+                ? DB::table('precios')
+                    ->whereIn('tienda_id', $idsTiendasGestor)
+                    ->pluck('producto_id')
+                    ->unique()
+                    ->toArray()
+                : [];
 
-         // Productos activos en sus tiendas
-         if (!empty($idsProductosEnMisTiendas)) {
-             $productos = Producto::whereIn('id', $idsProductosEnMisTiendas)
-                 ->with([
-                     'categoria',
-                     'stocks' => function ($q) use ($idsTiendasGestor) {
-                         $q->whereIn('tienda_id', $idsTiendasGestor)->with('tienda');
-                     },
-                     'precios' => function ($q) use ($idsTiendasGestor) {
-                         $q->whereIn('tienda_id', $idsTiendasGestor)->with('tienda');
-                     },
-                 ])
-                 ->orderBy('denominacion')
-                 ->paginate(10);
-         } else {
-             // Si sus tiendas no tienen productos todavía, paginador vacío nativo
-             $productos = new LengthAwarePaginator([], 0, 10);
-         }
+            if (!empty($idsProductosEnMisTiendas)) {
+                $productos = Producto::whereIn('id', $idsProductosEnMisTiendas)
+                    ->when($categoriaId, fn ($q) => $q->where('categoria_id', $categoriaId))
+                    ->with([
+                        'categoria',
+                        'stocks' => function ($q) use ($idsTiendasGestor) {
+                            $q->whereIn('tienda_id', $idsTiendasGestor)->with('tienda');
+                        },
+                        'precios' => function ($q) use ($idsTiendasGestor) {
+                            $q->whereIn('tienda_id', $idsTiendasGestor)->with('tienda');
+                        },
+                    ])
+                    ->orderBy('denominacion')
+                    ->paginate(10)
+                    ->withQueryString();
+            } else {
+                $productos = new LengthAwarePaginator([], 0, 10);
+            }
 
-               // Productos disponibles de las categorías de sus tiendas para añadir
-         $categoriasGestor = $tiendas->pluck('categoria_id')->unique()->filter()->toArray();
-         $queryDisponibles = Producto::query();
+            $categoriasGestor = $tiendas->pluck('categoria_id')->unique()->filter()->toArray();
+            $queryDisponibles = Producto::query();
 
-         if (!empty($categoriasGestor)) {
-             $queryDisponibles->whereIn('categoria_id', $categoriasGestor);
-         }
+            if (!empty($categoriasGestor)) {
+                $queryDisponibles->whereIn('categoria_id', $categoriasGestor);
+            }
 
-         // Excluye los productos que ya están en todas las tiendas del gestor y evita duplicados por nombre
-         $productosDisponibles = $queryDisponibles->with(['categoria'])
-             ->orderBy('denominacion')
-             ->get()
-             ->filter(function ($prod) use ($idsTiendasGestor) {
-                 $tiendasDelProducto = DB::table('precios')
-                     ->where('producto_id', $prod->id)
-                     ->whereIn('tienda_id', $idsTiendasGestor)
-                     ->distinct('tienda_id')
-                     ->count('tienda_id');
+            $productosDisponibles = $queryDisponibles->with(['categoria'])
+                ->orderBy('denominacion')
+                ->get()
+                ->filter(function ($prod) use ($idsTiendasGestor) {
+                    $tiendasDelProducto = DB::table('precios')
+                        ->where('producto_id', $prod->id)
+                        ->whereIn('tienda_id', $idsTiendasGestor)
+                        ->distinct('tienda_id')
+                        ->count('tienda_id');
 
-                 return $tiendasDelProducto < count($idsTiendasGestor);
-             })
-             ->unique(fn ($prod) => mb_strtolower(trim($prod->denominacion)))
-             ->values();
-     }
+                    return $tiendasDelProducto < count($idsTiendasGestor);
+                })
+                ->unique(fn ($prod) => mb_strtolower(trim($prod->denominacion)))
+                ->values();
+        }
         // Usuario común
         else {
-            // Obtiene solo productos que tengan existencias reales en tiendas activas (no eliminadas)
             $productos = Producto::whereHas('stocks', function ($q) {
                 $q->where('stock', '>', 0)->whereHas('tienda');
             })
+            ->when($categoriaId, fn ($q) => $q->where('categoria_id', $categoriaId))
             ->with([
                 'categoria',
                 'stocks' => function ($q) {
@@ -127,22 +125,23 @@ class ProductoController extends Controller
                 'precios.tienda',
             ])
             ->orderBy('denominacion')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
             $productosDisponibles = collect();
         }
 
-        // Devuelve vista de productos.
         return view(
             'productos.index',
             compact(
                 'productos',
                 'productosDisponibles',
-                'tiendas'
+                'tiendas',
+                'categorias'
             )
         );
-
     }
+
 
     /**
      * Muestra el formulario para crear un nuevo producto verificando previamente la Policy

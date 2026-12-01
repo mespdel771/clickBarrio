@@ -176,11 +176,12 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">15</span>
+    <span class="phpdocumentor-element-found-in__line">25</span>
 
     </aside>
 
-            <p class="phpdocumentor-summary">Clase de pruebas unitarias para comprobar que las reglas de validación, cálculos y modelos de la aplicación funcionan bien.</p>
+            <p class="phpdocumentor-summary">Pruebas unitarias centradas directamente en las clases, modelos, accessors
+y relaciones propias de la aplicación ClickBarrio.</p>
 
 
 
@@ -210,74 +211,74 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_asignacion_masiva_modelos_tienda_y_producto">test_asignacion_masiva_modelos_tienda_y_producto()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_define_relaciones_usuario_e_items">test_modelo_carrito_define_relaciones_usuario_e_items()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-10: Verifica la asignación masiva de atributos en los modelos Tienda y Producto.</dd>
+<dd>PU-05: Verifica las relaciones Eloquent del modelo Carrito (usuario e items).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_calculo_subtotal_y_total_carrito">test_calculo_subtotal_y_total_carrito()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_item_calcula_importe_al_vuelo">test_modelo_carrito_item_calcula_importe_al_vuelo()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-07: Verifica el cálculo de subtotales y total de un carrito multi-tienda.</dd>
+<dd>PU-04: Verifica que CarritoItem calcula el subtotal al vuelo mediante getImporteAttribute().</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_cifrado_y_verificacion_contrasena">test_cifrado_y_verificacion_contrasena()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_categoria_asignacion_masiva">test_modelo_categoria_asignacion_masiva()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-09: Verifica el cifrado seguro de contraseñas mediante Hash.</dd>
+<dd>PU-08: Verifica la asignación masiva del modelo Categoria.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_comprobacion_stock_disponible_frente_a_pedido">test_comprobacion_stock_disponible_frente_a_pedido()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_producto_asignacion_masiva_y_relaciones">test_modelo_producto_asignacion_masiva_y_relaciones()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-08: Verifica el control de stock suficiente frente a la cantidad solicitada por el cliente.</dd>
+<dd>PU-06: Verifica la asignación masiva y atributos del modelo Producto.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_cantidad_entero_positivo">test_validacion_cantidad_entero_positivo()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_calcula_total_de_varias_lineas">test_modelo_reserva_calcula_total_de_varias_lineas()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-02: Verifica que la cantidad/stock sea un número entero positivo.</dd>
+<dd>PU-02: Verifica que el modelo Reserva calcula el total consolidado sumando sus ReservaItem.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_email_y_longitud_nombre">test_validacion_email_y_longitud_nombre()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_item_calcula_importe_correctamente">test_modelo_reserva_item_calcula_importe_correctamente()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-03: Verifica formato de correo electrónico y longitud máxima de campos.</dd>
+<dd>PU-01: Verifica que el modelo ReservaItem calcula correctamente el accessor importe (cantidad * precio).</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_mascara_telefono">test_validacion_mascara_telefono()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_sin_items_devuelve_total_cero">test_modelo_reserva_sin_items_devuelve_total_cero()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-04: Verifica máscara/formato de teléfono español (9 dígitos).</dd>
+<dd>PU-03: Verifica que un modelo Reserva sin líneas devuelve 0.0 en su accessor total.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_precio_positivo">test_validacion_precio_positivo()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_tienda_asignacion_masiva_y_atributos">test_modelo_tienda_asignacion_masiva_y_atributos()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-01: Verifica que el precio de un producto/tienda sea numérico y estrictamente positivo.</dd>
+<dd>PU-07: Verifica la asignación masiva y relaciones del modelo Tienda.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_roles_permitidos">test_validacion_roles_permitidos()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_user_atributos_y_password_cifrada">test_modelo_user_atributos_y_password_cifrada()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-05: Verifica que los roles permitidos en el sistema sean únicamente administrador, gestor o usuario.</dd>
+<dd>PU-10: Verifica la instancia del modelo User y el cifrado seguro de su contraseña.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_tienda_obligatoria_si_es_gestor">test_validacion_tienda_obligatoria_si_es_gestor()</a>
+    <a class="" href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelos_stock_y_precio_asignacion_y_valores">test_modelos_stock_y_precio_asignacion_y_valores()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>PU-06: Verifica que la asignación de tienda sea obligatoria únicamente cuando el rol es gestor.</dd>
+<dd>PU-09: Verifica los modelos Stock y Precio en su asociación producto-tienda.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Tests-TestCase.html#method_setUp">setUp()</a>
@@ -306,23 +307,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_asignacion_masiva_modelos_tienda_y_producto">
-        test_asignacion_masiva_modelos_tienda_y_producto()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_asignacion_masiva_modelos_tienda_y_producto" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_carrito_define_relaciones_usuario_e_items">
+        test_modelo_carrito_define_relaciones_usuario_e_items()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_define_relaciones_usuario_e_items" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">212</span>
+    <span class="phpdocumentor-element-found-in__line">99</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-10: Verifica la asignación masiva de atributos en los modelos Tienda y Producto.</p>
+        <p class="phpdocumentor-summary">PU-05: Verifica las relaciones Eloquent del modelo Carrito (usuario e items).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_asignacion_masiva_modelos_tienda_y_producto</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_carrito_define_relaciones_usuario_e_items</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -341,23 +342,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_calculo_subtotal_y_total_carrito">
-        test_calculo_subtotal_y_total_carrito()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_calculo_subtotal_y_total_carrito" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_carrito_item_calcula_importe_al_vuelo">
+        test_modelo_carrito_item_calcula_importe_al_vuelo()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_item_calcula_importe_al_vuelo" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">154</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-07: Verifica el cálculo de subtotales y total de un carrito multi-tienda.</p>
+        <p class="phpdocumentor-summary">PU-04: Verifica que CarritoItem calcula el subtotal al vuelo mediante getImporteAttribute().</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_calculo_subtotal_y_total_carrito</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_carrito_item_calcula_importe_al_vuelo</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -376,23 +377,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_cifrado_y_verificacion_contrasena">
-        test_cifrado_y_verificacion_contrasena()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_cifrado_y_verificacion_contrasena" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_categoria_asignacion_masiva">
+        test_modelo_categoria_asignacion_masiva()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_categoria_asignacion_masiva" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">195</span>
+    <span class="phpdocumentor-element-found-in__line">153</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-09: Verifica el cifrado seguro de contraseñas mediante Hash.</p>
+        <p class="phpdocumentor-summary">PU-08: Verifica la asignación masiva del modelo Categoria.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_cifrado_y_verificacion_contrasena</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_categoria_asignacion_masiva</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -411,23 +412,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_comprobacion_stock_disponible_frente_a_pedido">
-        test_comprobacion_stock_disponible_frente_a_pedido()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_comprobacion_stock_disponible_frente_a_pedido" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_producto_asignacion_masiva_y_relaciones">
+        test_modelo_producto_asignacion_masiva_y_relaciones()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_producto_asignacion_masiva_y_relaciones" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">177</span>
+    <span class="phpdocumentor-element-found-in__line">113</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-08: Verifica el control de stock suficiente frente a la cantidad solicitada por el cliente.</p>
+        <p class="phpdocumentor-summary">PU-06: Verifica la asignación masiva y atributos del modelo Producto.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_comprobacion_stock_disponible_frente_a_pedido</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_producto_asignacion_masiva_y_relaciones</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -446,23 +447,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_validacion_cantidad_entero_positivo">
-        test_validacion_cantidad_entero_positivo()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_cantidad_entero_positivo" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_reserva_calcula_total_de_varias_lineas">
+        test_modelo_reserva_calcula_total_de_varias_lineas()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_calcula_total_de_varias_lineas" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">43</span>
+    <span class="phpdocumentor-element-found-in__line">51</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-02: Verifica que la cantidad/stock sea un número entero positivo.</p>
+        <p class="phpdocumentor-summary">PU-02: Verifica que el modelo Reserva calcula el total consolidado sumando sus ReservaItem.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_validacion_cantidad_entero_positivo</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_reserva_calcula_total_de_varias_lineas</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -481,23 +482,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_validacion_email_y_longitud_nombre">
-        test_validacion_email_y_longitud_nombre()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_email_y_longitud_nombre" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_reserva_item_calcula_importe_correctamente">
+        test_modelo_reserva_item_calcula_importe_correctamente()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_item_calcula_importe_correctamente" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">64</span>
+    <span class="phpdocumentor-element-found-in__line">32</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-03: Verifica formato de correo electrónico y longitud máxima de campos.</p>
+        <p class="phpdocumentor-summary">PU-01: Verifica que el modelo ReservaItem calcula correctamente el accessor importe (cantidad * precio).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_validacion_email_y_longitud_nombre</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_reserva_item_calcula_importe_correctamente</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -516,23 +517,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_validacion_mascara_telefono">
-        test_validacion_mascara_telefono()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_mascara_telefono" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_reserva_sin_items_devuelve_total_cero">
+        test_modelo_reserva_sin_items_devuelve_total_cero()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_sin_items_devuelve_total_cero" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">88</span>
+    <span class="phpdocumentor-element-found-in__line">68</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-04: Verifica máscara/formato de teléfono español (9 dígitos).</p>
+        <p class="phpdocumentor-summary">PU-03: Verifica que un modelo Reserva sin líneas devuelve 0.0 en su accessor total.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_validacion_mascara_telefono</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_reserva_sin_items_devuelve_total_cero</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -551,23 +552,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_validacion_precio_positivo">
-        test_validacion_precio_positivo()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_precio_positivo" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_tienda_asignacion_masiva_y_atributos">
+        test_modelo_tienda_asignacion_masiva_y_atributos()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_tienda_asignacion_masiva_y_atributos" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">22</span>
+    <span class="phpdocumentor-element-found-in__line">132</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-01: Verifica que el precio de un producto/tienda sea numérico y estrictamente positivo.</p>
+        <p class="phpdocumentor-summary">PU-07: Verifica la asignación masiva y relaciones del modelo Tienda.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_validacion_precio_positivo</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_tienda_asignacion_masiva_y_atributos</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -586,23 +587,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_validacion_roles_permitidos">
-        test_validacion_roles_permitidos()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_roles_permitidos" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelo_user_atributos_y_password_cifrada">
+        test_modelo_user_atributos_y_password_cifrada()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_user_atributos_y_password_cifrada" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">192</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-05: Verifica que los roles permitidos en el sistema sean únicamente administrador, gestor o usuario.</p>
+        <p class="phpdocumentor-summary">PU-10: Verifica la instancia del modelo User y el cifrado seguro de su contraseña.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_validacion_roles_permitidos</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelo_user_atributos_y_password_cifrada</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -621,23 +622,23 @@
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_test_validacion_tienda_obligatoria_si_es_gestor">
-        test_validacion_tienda_obligatoria_si_es_gestor()
-        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_tienda_obligatoria_si_es_gestor" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_test_modelos_stock_y_precio_asignacion_y_valores">
+        test_modelos_stock_y_precio_asignacion_y_valores()
+        <a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelos_stock_y_precio_asignacion_y_valores" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/Unit/ValidacionDatosUnitTest.php"><a href="files/tests-unit-validaciondatosunittest.html"><abbr title="tests/Unit/ValidacionDatosUnitTest.php">ValidacionDatosUnitTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">130</span>
+    <span class="phpdocumentor-element-found-in__line">167</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">PU-06: Verifica que la asignación de tienda sea obligatoria únicamente cuando el rol es gestor.</p>
+        <p class="phpdocumentor-summary">PU-09: Verifica los modelos Stock y Precio en su asociación producto-tienda.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">test_validacion_tienda_obligatoria_si_es_gestor</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">test_modelos_stock_y_precio_asignacion_y_valores</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -707,16 +708,16 @@
                         <li class="phpdocumentor-on-this-page-section__title">Methods</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_asignacion_masiva_modelos_tienda_y_producto">test_asignacion_masiva_modelos_tienda_y_producto()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_calculo_subtotal_y_total_carrito">test_calculo_subtotal_y_total_carrito()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_cifrado_y_verificacion_contrasena">test_cifrado_y_verificacion_contrasena()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_comprobacion_stock_disponible_frente_a_pedido">test_comprobacion_stock_disponible_frente_a_pedido()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_cantidad_entero_positivo">test_validacion_cantidad_entero_positivo()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_email_y_longitud_nombre">test_validacion_email_y_longitud_nombre()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_mascara_telefono">test_validacion_mascara_telefono()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_precio_positivo">test_validacion_precio_positivo()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_roles_permitidos">test_validacion_roles_permitidos()</a></li>
-                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_tienda_obligatoria_si_es_gestor">test_validacion_tienda_obligatoria_si_es_gestor()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_define_relaciones_usuario_e_items">test_modelo_carrito_define_relaciones_usuario_e_items()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_item_calcula_importe_al_vuelo">test_modelo_carrito_item_calcula_importe_al_vuelo()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_categoria_asignacion_masiva">test_modelo_categoria_asignacion_masiva()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_producto_asignacion_masiva_y_relaciones">test_modelo_producto_asignacion_masiva_y_relaciones()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_calcula_total_de_varias_lineas">test_modelo_reserva_calcula_total_de_varias_lineas()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_item_calcula_importe_correctamente">test_modelo_reserva_item_calcula_importe_correctamente()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_sin_items_devuelve_total_cero">test_modelo_reserva_sin_items_devuelve_total_cero()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_tienda_asignacion_masiva_y_atributos">test_modelo_tienda_asignacion_masiva_y_atributos()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_user_atributos_y_password_cifrada">test_modelo_user_atributos_y_password_cifrada()</a></li>
+                                            <li class=""><a href="classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelos_stock_y_precio_asignacion_y_valores">test_modelos_stock_y_precio_asignacion_y_valores()</a></li>
                                             <li class=""><a href="classes/Tests-TestCase.html#method_setUp">setUp()</a></li>
                                     </ul>
             </li>

@@ -97,14 +97,14 @@
 
 <div class="panel-container">
 
-    {{-- Barra superior con logotipo, título del panel, perfil y cierre de sesión --}}
+    {{-- Barra superior con logotipo, título del panel, ayuda, perfil y cierre de sesión --}}
     <header class="barra-superior">
 
         <div class="cabecera-izquierda">
             <div class="logo-container">
-             <img src="{{ asset('imagen/logo.png') }}" alt="Logotipo Las Tiendas del Barrio" 
-             style="width: 180px !important; height: 80px !important; display: block; object-fit: contain;">
-        </div>
+                <img src="{{ asset('imagen/logo.png') }}" alt="Logotipo Las Tiendas del Barrio"
+                     style="width: 180px !important; height: 80px !important; display: block; object-fit: contain;">
+            </div>
 
             <span class="nombre-proyecto">
                 Las Tiendas del Barrio
@@ -116,6 +116,10 @@
         </h1>
 
         <div class="acciones-usuario">
+            <a href="{{ route('ayuda.index') }}" class="boton-secundario">
+                ❓ Ayuda
+            </a>
+
             <a href="{{ route('profile.edit') }}" class="boton-secundario boton-perfil">
                 👤 Perfil
             </a>
@@ -136,7 +140,8 @@
         $user = auth()->user();
         $role = $user?->getRoleNames()->first() ?? 'usuario';
     @endphp
-    {{-- Panel de control solo para administrador(con contadores globales de todas las entidades) --}}
+
+    {{-- Panel de control solo para administrador (con contadores globales de todas las entidades) --}}
     @if($role === 'administrador')
 
         <div class="grupo-botones-principales">

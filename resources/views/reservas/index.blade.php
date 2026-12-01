@@ -26,6 +26,11 @@
         {{-- Recorre cada reserva realizada --}}
         @foreach($reservas as $reserva)
 
+            @php
+                // Calcula el total real de las líneas visibles (para el gestor solo sus tiendas)
+                $totalVisible = $reserva->items->sum('importe');
+            @endphp
+
             <div class="carrito-contenedor" style="margin-bottom:2rem;">
 
                 {{-- Cabecera identificativa de la compra con número, fecha e importe total --}}
@@ -43,7 +48,7 @@
                     </div>
 
                     <strong>
-                        Total: {{ number_format($reserva->total, 2) }} €
+                        Total: {{ number_format($totalVisible, 2) }} €
                     </strong>
                 </div>
 
@@ -70,7 +75,7 @@
                         </h3>
 
                         {{-- Listado de productos adquiridos en esta tienda --}}
-                                              @foreach($items as $item)
+                        @foreach($items as $item)
 
                             <article class="carrito-item">
                                 <div class="carrito-producto">
@@ -101,6 +106,7 @@
                                         </p>
                                     </div>
                                 </div>
+
                                 {{-- Importe subtotal de la línea --}}
                                 <div class="carrito-importe">
                                     <span>
@@ -134,15 +140,25 @@
 
                 @endforeach
 
-                {{-- Pie de la compra con el importe total consolidado (las reservas son histórico no modificable) --}}
-                <div class="carrito-finalizar">
-                    <div class="carrito-total">
+                {{-- Pie de la compra con botones de detalle/PDF e importe total --}}
+                <div class="carrito-finalizar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                    <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                        <a href="{{ route('reservas.show', $reserva->id) }}" class="boton-volver">
+                            Ver detalle
+                        </a>
+
+                        <a href="{{ route('reservas.pdf', $reserva->id) }}" class="boton-guardar">
+                            Descargar PDF
+                        </a>
+                    </div>
+
+                    <div class="carrito-total" style="margin:0;">
                         <span>
-                            Total de la compra
+                            {{ auth()->user()->hasRole('gestor') ? 'Total de tus tiendas' : 'Total de la compra' }}
                         </span>
 
                         <strong>
-                            {{ number_format($reserva->total, 2) }} €
+                            {{ number_format($totalVisible, 2) }} €
                         </strong>
                     </div>
                 </div>

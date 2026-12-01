@@ -343,7 +343,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Http\\Controllers\\ReservaController",
             "name": "ReservaController",
-            "summary": "Controlador\u0020encargado\u0020de\u0020gestionar\u0020la\u0020consulta,\u0020detalle\u0020y\u0020creaci\u00F3n\u0020de\u0020reservas,\nas\u00ED\u0020como\u0020el\u0020env\u00EDo\u0020de\u0020notificaciones\u0020por\u0020correo\u0020electr\u00F3nico\u0020tras\u0020finalizar\u0020una\u0020compra.",
+            "summary": "Controlador\u0020encargado\u0020de\u0020gestionar\u0020la\u0020consulta,\u0020detalle\u0020y\u0020creaci\u00F3n\u0020de\u0020reservas,\nas\u00ED\u0020como\u0020el\u0020env\u00EDo\u0020de\u0020notificaciones\u0020por\u0020correo\u0020electr\u00F3nico\u0020tras\u0020finalizar\u0020una\u0020compra\ny\u0020la\u0020descarga\u0020del\u0020comprobante\u0020en\u0020PDF.",
             "url": "classes/App-Http-Controllers-ReservaController.html"
         },                {
             "fqsen": "\\App\\Http\\Controllers\\ReservaController\u003A\u003Aindex\u0028\u0029",
@@ -355,6 +355,11 @@ Search.appendIndex(
             "name": "show",
             "summary": "Muestra\u0020el\u0020detalle\u0020de\u0020una\u0020reserva\u0020verificando\u0020los\u0020permisos\u0020de\u0020acceso\u0020seg\u00FAn\u0020el\u0020rol\u003A\n\u002D\u0020Administrador\u003A\u0020acceso\u0020total\u0020a\u0020cualquier\u0020reserva.",
             "url": "classes/App-Http-Controllers-ReservaController.html#method_show"
+        },                {
+            "fqsen": "\\App\\Http\\Controllers\\ReservaController\u003A\u003AdescargarPdf\u0028\u0029",
+            "name": "descargarPdf",
+            "summary": "Genera\u0020y\u0020descarga\u0020el\u0020comprobante\u0020en\u0020PDF\u0020de\u0020una\u0020reserva\u0020validando\u0020los\u0020permisos\ndel\u0020usuario\u0020autentificado.",
+            "url": "classes/App-Http-Controllers-ReservaController.html#method_descargarPdf"
         },                {
             "fqsen": "\\App\\Http\\Controllers\\ReservaController\u003A\u003AfinalizarCompra\u0028\u0029",
             "name": "finalizarCompra",
@@ -1048,13 +1053,18 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Database\\Seeders\\ProductoSeeder",
             "name": "ProductoSeeder",
-            "summary": "Seeder\u0020encargado\u0020de\u0020rellenar\u0020la\u0020tabla\u0020\u0027productos\u0027\u0020con\u0020el\u0020cat\u00E1logo\u0020inicial\ndistribuido\u0020por\u0020categor\u00EDas\u0020\u0028Alimentaci\u00F3n,\u0020Ropa,\u0020Peluquer\u00EDa,\u0020Ferreter\u00EDa\u0020y\u0020Otros\u0029.",
+            "summary": "Seeder\u0020encargado\u0020de\u0020rellenar\u0020la\u0020tabla\u0020\u0027productos\u0027\u0020con\u0020el\u0020cat\u00E1logo\u0020inicial\ndistribuido\u0020por\u0020categor\u00EDas\u0020\u0028Alimentaci\u00F3n,\u0020Ropa,\u0020Peluquer\u00EDa,\u0020Ferreter\u00EDa\u0020y\u0020Otros\u0029,\ngenerando\u0020autom\u00E1ticamente\u0020las\u0020im\u00E1genes\u0020de\u0020demostraci\u00F3n\u0020en\u0020el\u0020disco\u0020p\u00FAblico.",
             "url": "classes/Database-Seeders-ProductoSeeder.html"
         },                {
             "fqsen": "\\Database\\Seeders\\ProductoSeeder\u003A\u003Arun\u0028\u0029",
             "name": "run",
-            "summary": "Ejecuta\u0020el\u0020rellenado\u0020de\u0020datos\u0020insertando\u0020o\u0020actualizando\u0020los\u0020productos\u0020base\u0020del\u0020cat\u00E1logo.",
+            "summary": "Ejecuta\u0020el\u0020rellenado\u0020de\u0020datos\u0020insertando\u0020o\u0020actualizando\u0020los\u0020productos\u0020base\u0020del\u0020cat\u00E1logo\ny\u0020asegurando\u0020que\u0020sus\u0020archivos\u0020de\u0020imagen\u0020existan\u0020f\u00EDsicamente\u0020en\u0020almacenamiento\u0020p\u00FAblico.",
             "url": "classes/Database-Seeders-ProductoSeeder.html#method_run"
+        },                {
+            "fqsen": "\\Database\\Seeders\\ProductoSeeder\u003A\u003AasegurarImagenProducto\u0028\u0029",
+            "name": "asegurarImagenProducto",
+            "summary": "Genera\u0020un\u0020archivo\u0020PNG\u0020de\u0020muestra\u0020v\u00E1lido\u0020para\u0020el\u0020producto\u0020si\u0020no\u0020existe\u0020todav\u00EDa.",
+            "url": "classes/Database-Seeders-ProductoSeeder.html#method_asegurarImagenProducto"
         },                {
             "fqsen": "\\Database\\Seeders\\ReservaSeeder",
             "name": "ReservaSeeder",
@@ -1105,6 +1115,11 @@ Search.appendIndex(
             "name": "run",
             "summary": "Ejecuta\u0020el\u0020rellenado\u0020de\u0020usuarios\u0020insertando\u0020o\u0020actualizando\u0020el\u0020administrador,\nlos\u0020clientes\u0020de\u0020prueba\u0020y\u0020un\u0020gestor\u0020asignado\u0020para\u0020cada\u0020tienda\u0020registrada.",
             "url": "classes/Database-Seeders-UserSeeder.html#method_run"
+        },                {
+            "fqsen": "\\LARAVEL_START",
+            "name": "LARAVEL_START",
+            "summary": "",
+            "url": "namespaces/default.html#constant_LARAVEL_START"
         },                {
             "fqsen": "\\Tests\\Feature\\Auth\\AuthenticationTest",
             "name": "AuthenticationTest",
@@ -1236,6 +1251,16 @@ Search.appendIndex(
             "summary": "Comprueba\u0020que\u0020al\u0020entrar\u0020a\u0020la\u0020ruta\u0020inicial\u0020\u0028\/\u0029\u0020la\u0020aplicaci\u00F3n\u0020responde\u0020correctamente.",
             "url": "classes/Tests-Feature-ExampleTest.html#method_test_the_application_returns_a_successful_response"
         },                {
+            "fqsen": "\\Tests\\Feature\\FlujoReservaIntegracionTest",
+            "name": "FlujoReservaIntegracionTest",
+            "summary": "Prueba\u0020de\u0020integraci\u00F3n\u0020end\u002Dto\u002Dend\u0020del\u0020flujo\u0020central\u0020de\u0020ClickBarrio\u003A\ncarrito\u0020multitienda\u0020\u002D\u003E\u0020validaci\u00F3n\u0020de\u0020stock\u0020\u002D\u003E\u0020confirmaci\u00F3n\u0020de\u0020reserva\u0020\u002D\u003E\ndescuento\u0020de\u0020inventario\u0020\u002D\u003E\u0020aislamiento\u0020por\u0020gestor\u0020\u002D\u003E\u0020descarga\u0020de\u0020PDF.",
+            "url": "classes/Tests-Feature-FlujoReservaIntegracionTest.html"
+        },                {
+            "fqsen": "\\Tests\\Feature\\FlujoReservaIntegracionTest\u003A\u003Atest_flujo_completo_carrito_reserva_descuento_stock_y_pdf\u0028\u0029",
+            "name": "test_flujo_completo_carrito_reserva_descuento_stock_y_pdf",
+            "summary": "PI\u002D10\u003A\u0020Verifica\u0020el\u0020ciclo\u0020completo\u0020desde\u0020a\u00F1adir\u0020art\u00EDculos\u0020de\u0020varias\u0020tiendas\u0020al\u0020carrito\nhasta\u0020confirmar\u0020la\u0020reserva,\u0020descontar\u0020stock,\u0020aislar\u0020l\u00EDneas\u0020por\u0020gestor\u0020y\u0020descargar\u0020el\u0020PDF.",
+            "url": "classes/Tests-Feature-FlujoReservaIntegracionTest.html#method_test_flujo_completo_carrito_reserva_descuento_stock_y_pdf"
+        },                {
             "fqsen": "\\Tests\\Feature\\FlujosClickBarrioFeatureTest",
             "name": "FlujosClickBarrioFeatureTest",
             "summary": "Clase\u0020de\u0020pruebas\u0020de\u0020integraci\u00F3n\u0020para\u0020comprobar\u0020los\u0020flujos\u0020principales\u0020de\u0020la\u0020aplicaci\u00F3n\u003A\ncontrol\u0020de\u0020acceso\u0020por\u0020roles,\u0020creaci\u00F3n\u0020de\u0020tiendas,\u0020gesti\u00F3n\u0020de\u0020gestores\u0020y\u0020cat\u00E1logo.",
@@ -1343,58 +1368,58 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest",
             "name": "ValidacionDatosUnitTest",
-            "summary": "Clase\u0020de\u0020pruebas\u0020unitarias\u0020para\u0020comprobar\u0020que\u0020las\u0020reglas\u0020de\u0020validaci\u00F3n,\u0020c\u00E1lculos\u0020y\u0020modelos\u0020de\u0020la\u0020aplicaci\u00F3n\u0020funcionan\u0020bien.",
+            "summary": "Pruebas\u0020unitarias\u0020centradas\u0020directamente\u0020en\u0020las\u0020clases,\u0020modelos,\u0020accessors\ny\u0020relaciones\u0020propias\u0020de\u0020la\u0020aplicaci\u00F3n\u0020ClickBarrio.",
             "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_validacion_precio_positivo\u0028\u0029",
-            "name": "test_validacion_precio_positivo",
-            "summary": "PU\u002D01\u003A\u0020Verifica\u0020que\u0020el\u0020precio\u0020de\u0020un\u0020producto\/tienda\u0020sea\u0020num\u00E9rico\u0020y\u0020estrictamente\u0020positivo.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_precio_positivo"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_reserva_item_calcula_importe_correctamente\u0028\u0029",
+            "name": "test_modelo_reserva_item_calcula_importe_correctamente",
+            "summary": "PU\u002D01\u003A\u0020Verifica\u0020que\u0020el\u0020modelo\u0020ReservaItem\u0020calcula\u0020correctamente\u0020el\u0020accessor\u0020importe\u0020\u0028cantidad\u0020\u002A\u0020precio\u0029.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_item_calcula_importe_correctamente"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_validacion_cantidad_entero_positivo\u0028\u0029",
-            "name": "test_validacion_cantidad_entero_positivo",
-            "summary": "PU\u002D02\u003A\u0020Verifica\u0020que\u0020la\u0020cantidad\/stock\u0020sea\u0020un\u0020n\u00FAmero\u0020entero\u0020positivo.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_cantidad_entero_positivo"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_reserva_calcula_total_de_varias_lineas\u0028\u0029",
+            "name": "test_modelo_reserva_calcula_total_de_varias_lineas",
+            "summary": "PU\u002D02\u003A\u0020Verifica\u0020que\u0020el\u0020modelo\u0020Reserva\u0020calcula\u0020el\u0020total\u0020consolidado\u0020sumando\u0020sus\u0020ReservaItem.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_calcula_total_de_varias_lineas"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_validacion_email_y_longitud_nombre\u0028\u0029",
-            "name": "test_validacion_email_y_longitud_nombre",
-            "summary": "PU\u002D03\u003A\u0020Verifica\u0020formato\u0020de\u0020correo\u0020electr\u00F3nico\u0020y\u0020longitud\u0020m\u00E1xima\u0020de\u0020campos.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_email_y_longitud_nombre"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_reserva_sin_items_devuelve_total_cero\u0028\u0029",
+            "name": "test_modelo_reserva_sin_items_devuelve_total_cero",
+            "summary": "PU\u002D03\u003A\u0020Verifica\u0020que\u0020un\u0020modelo\u0020Reserva\u0020sin\u0020l\u00EDneas\u0020devuelve\u00200.0\u0020en\u0020su\u0020accessor\u0020total.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_reserva_sin_items_devuelve_total_cero"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_validacion_mascara_telefono\u0028\u0029",
-            "name": "test_validacion_mascara_telefono",
-            "summary": "PU\u002D04\u003A\u0020Verifica\u0020m\u00E1scara\/formato\u0020de\u0020tel\u00E9fono\u0020espa\u00F1ol\u0020\u00289\u0020d\u00EDgitos\u0029.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_mascara_telefono"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_carrito_item_calcula_importe_al_vuelo\u0028\u0029",
+            "name": "test_modelo_carrito_item_calcula_importe_al_vuelo",
+            "summary": "PU\u002D04\u003A\u0020Verifica\u0020que\u0020CarritoItem\u0020calcula\u0020el\u0020subtotal\u0020al\u0020vuelo\u0020mediante\u0020getImporteAttribute\u0028\u0029.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_item_calcula_importe_al_vuelo"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_validacion_roles_permitidos\u0028\u0029",
-            "name": "test_validacion_roles_permitidos",
-            "summary": "PU\u002D05\u003A\u0020Verifica\u0020que\u0020los\u0020roles\u0020permitidos\u0020en\u0020el\u0020sistema\u0020sean\u0020\u00FAnicamente\u0020administrador,\u0020gestor\u0020o\u0020usuario.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_roles_permitidos"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_carrito_define_relaciones_usuario_e_items\u0028\u0029",
+            "name": "test_modelo_carrito_define_relaciones_usuario_e_items",
+            "summary": "PU\u002D05\u003A\u0020Verifica\u0020las\u0020relaciones\u0020Eloquent\u0020del\u0020modelo\u0020Carrito\u0020\u0028usuario\u0020e\u0020items\u0029.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_carrito_define_relaciones_usuario_e_items"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_validacion_tienda_obligatoria_si_es_gestor\u0028\u0029",
-            "name": "test_validacion_tienda_obligatoria_si_es_gestor",
-            "summary": "PU\u002D06\u003A\u0020Verifica\u0020que\u0020la\u0020asignaci\u00F3n\u0020de\u0020tienda\u0020sea\u0020obligatoria\u0020\u00FAnicamente\u0020cuando\u0020el\u0020rol\u0020es\u0020gestor.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_validacion_tienda_obligatoria_si_es_gestor"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_producto_asignacion_masiva_y_relaciones\u0028\u0029",
+            "name": "test_modelo_producto_asignacion_masiva_y_relaciones",
+            "summary": "PU\u002D06\u003A\u0020Verifica\u0020la\u0020asignaci\u00F3n\u0020masiva\u0020y\u0020atributos\u0020del\u0020modelo\u0020Producto.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_producto_asignacion_masiva_y_relaciones"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_calculo_subtotal_y_total_carrito\u0028\u0029",
-            "name": "test_calculo_subtotal_y_total_carrito",
-            "summary": "PU\u002D07\u003A\u0020Verifica\u0020el\u0020c\u00E1lculo\u0020de\u0020subtotales\u0020y\u0020total\u0020de\u0020un\u0020carrito\u0020multi\u002Dtienda.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_calculo_subtotal_y_total_carrito"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_tienda_asignacion_masiva_y_atributos\u0028\u0029",
+            "name": "test_modelo_tienda_asignacion_masiva_y_atributos",
+            "summary": "PU\u002D07\u003A\u0020Verifica\u0020la\u0020asignaci\u00F3n\u0020masiva\u0020y\u0020relaciones\u0020del\u0020modelo\u0020Tienda.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_tienda_asignacion_masiva_y_atributos"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_comprobacion_stock_disponible_frente_a_pedido\u0028\u0029",
-            "name": "test_comprobacion_stock_disponible_frente_a_pedido",
-            "summary": "PU\u002D08\u003A\u0020Verifica\u0020el\u0020control\u0020de\u0020stock\u0020suficiente\u0020frente\u0020a\u0020la\u0020cantidad\u0020solicitada\u0020por\u0020el\u0020cliente.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_comprobacion_stock_disponible_frente_a_pedido"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_categoria_asignacion_masiva\u0028\u0029",
+            "name": "test_modelo_categoria_asignacion_masiva",
+            "summary": "PU\u002D08\u003A\u0020Verifica\u0020la\u0020asignaci\u00F3n\u0020masiva\u0020del\u0020modelo\u0020Categoria.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_categoria_asignacion_masiva"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_cifrado_y_verificacion_contrasena\u0028\u0029",
-            "name": "test_cifrado_y_verificacion_contrasena",
-            "summary": "PU\u002D09\u003A\u0020Verifica\u0020el\u0020cifrado\u0020seguro\u0020de\u0020contrase\u00F1as\u0020mediante\u0020Hash.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_cifrado_y_verificacion_contrasena"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelos_stock_y_precio_asignacion_y_valores\u0028\u0029",
+            "name": "test_modelos_stock_y_precio_asignacion_y_valores",
+            "summary": "PU\u002D09\u003A\u0020Verifica\u0020los\u0020modelos\u0020Stock\u0020y\u0020Precio\u0020en\u0020su\u0020asociaci\u00F3n\u0020producto\u002Dtienda.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelos_stock_y_precio_asignacion_y_valores"
         },                {
-            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_asignacion_masiva_modelos_tienda_y_producto\u0028\u0029",
-            "name": "test_asignacion_masiva_modelos_tienda_y_producto",
-            "summary": "PU\u002D10\u003A\u0020Verifica\u0020la\u0020asignaci\u00F3n\u0020masiva\u0020de\u0020atributos\u0020en\u0020los\u0020modelos\u0020Tienda\u0020y\u0020Producto.",
-            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_asignacion_masiva_modelos_tienda_y_producto"
+            "fqsen": "\\Tests\\Unit\\ValidacionDatosUnitTest\u003A\u003Atest_modelo_user_atributos_y_password_cifrada\u0028\u0029",
+            "name": "test_modelo_user_atributos_y_password_cifrada",
+            "summary": "PU\u002D10\u003A\u0020Verifica\u0020la\u0020instancia\u0020del\u0020modelo\u0020User\u0020y\u0020el\u0020cifrado\u0020seguro\u0020de\u0020su\u0020contrase\u00F1a.",
+            "url": "classes/Tests-Unit-ValidacionDatosUnitTest.html#method_test_modelo_user_atributos_y_password_cifrada"
         },                {
             "fqsen": "\\",
             "name": "\\",

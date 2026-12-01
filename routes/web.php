@@ -68,6 +68,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/reservas/{reserva}', [ReservaController::class, 'show'])
         ->name('reservas.show');
+    Route::get('/reservas/{reserva}/pdf', [ReservaController::class, 'descargarPdf'])
+        ->name('reservas.pdf');
 });
 
 // Operaciones del carrito de reservas y finalización de pedido
@@ -173,6 +175,13 @@ Route::middleware(['auth', 'role:administrador'])->group(function () {
     Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy'])
         ->name('categorias.destroy');
 });
+    // Sistema de ayuda en línea accesible desde toda la aplicación
+    Route::get('/ayuda', function () {
+    return view('ayuda.index', [
+        'titulo' => 'Ayuda y Guía de Uso',
+      ]);
+        })->name('ayuda.index');
+
 
 // Carga de las rutas de autenticación de Laravel Breeze
 require __DIR__.'/auth.php';

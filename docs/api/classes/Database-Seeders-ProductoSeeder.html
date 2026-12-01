@@ -176,12 +176,13 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="database/seeders/ProductoSeeder.php"><a href="files/database-seeders-productoseeder.html"><abbr title="database/seeders/ProductoSeeder.php">ProductoSeeder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">12</span>
+    <span class="phpdocumentor-element-found-in__line">14</span>
 
     </aside>
 
             <p class="phpdocumentor-summary">Seeder encargado de rellenar la tabla &#039;productos&#039; con el catálogo inicial
-distribuido por categorías (Alimentación, Ropa, Peluquería, Ferretería y Otros).</p>
+distribuido por categorías (Alimentación, Ropa, Peluquería, Ferretería y Otros),
+generando automáticamente las imágenes de demostración en el disco público.</p>
 
 
 
@@ -215,7 +216,15 @@ distribuido por categorías (Alimentación, Ropa, Peluquería, Ferretería y Otr
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Ejecuta el rellenado de datos insertando o actualizando los productos base del catálogo.</dd>
+<dd>Ejecuta el rellenado de datos insertando o actualizando los productos base del catálogo
+y asegurando que sus archivos de imagen existan físicamente en almacenamiento público.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Database-Seeders-ProductoSeeder.html#method_asegurarImagenProducto">asegurarImagenProducto()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Genera un archivo PNG de muestra válido para el producto si no existe todavía.</dd>
 
     </dl>
 
@@ -245,11 +254,12 @@ distribuido por categorías (Alimentación, Ropa, Peluquería, Ferretería y Otr
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="database/seeders/ProductoSeeder.php"><a href="files/database-seeders-productoseeder.html"><abbr title="database/seeders/ProductoSeeder.php">ProductoSeeder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">19</span>
+    <span class="phpdocumentor-element-found-in__line">22</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Ejecuta el rellenado de datos insertando o actualizando los productos base del catálogo.</p>
+        <p class="phpdocumentor-summary">Ejecuta el rellenado de datos insertando o actualizando los productos base del catálogo
+y asegurando que sus archivos de imagen existan físicamente en almacenamiento público.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -260,6 +270,71 @@ distribuido por categorías (Alimentación, Ropa, Peluquería, Ferretería y Otr
     
     
     
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_asegurarImagenProducto">
+        asegurarImagenProducto()
+        <a href="classes/Database-Seeders-ProductoSeeder.html#method_asegurarImagenProducto" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="database/seeders/ProductoSeeder.php"><a href="files/database-seeders-productoseeder.html"><abbr title="database/seeders/ProductoSeeder.php">ProductoSeeder.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">99</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Genera un archivo PNG de muestra válido para el producto si no existe todavía.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">asegurarImagenProducto</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rutaRelativa</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$nombre</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$categoriaId</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$rutaRelativa</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Ruta relativa dentro del disco público (ej. 'productos/viena.png').</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$nombre</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Nombre del producto a rotular en la imagen.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$categoriaId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Identificador de categoría para asignar un color distintivo.</p>
+</section>
+
+            </dd>
+            </dl>
+
     
 
         
@@ -289,6 +364,7 @@ distribuido por categorías (Alimentación, Ropa, Peluquería, Ferretería y Otr
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Database-Seeders-ProductoSeeder.html#method_run">run()</a></li>
+                                            <li class=""><a href="classes/Database-Seeders-ProductoSeeder.html#method_asegurarImagenProducto">asegurarImagenProducto()</a></li>
                                     </ul>
             </li>
                     </ul>

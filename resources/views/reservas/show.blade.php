@@ -3,10 +3,14 @@
 
 @section('contenido')
 
-    {{-- Botón superior para volver al catálogo de productos --}}
-    <div class="acciones-tabla">
-        <a href="{{ route('productos.index') }}" class="boton-volver">
-            ← Seguir reservando
+    {{-- Botones superiores de navegación y descarga de comprobante PDF --}}
+    <div class="acciones-tabla" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <a href="{{ route('reservas.index') }}" class="boton-volver">
+            ← Volver a mis reservas
+        </a>
+
+        <a href="{{ route('reservas.pdf', $reserva->id) }}" class="boton-guardar">
+            Descargar PDF
         </a>
     </div>
 
@@ -33,7 +37,7 @@
         </p>
 
         @php
-            // Inicializa el acumulador del importe total de la reserva
+            // Inicializa el acumulador del importe total visible de la reserva
             $total = 0;
         @endphp
 
@@ -51,12 +55,12 @@
                 <div class="carrito-producto">
                     <div class="carrito-producto-info">
                         <h3>
-                            {{ $item->producto->denominacion }}
+                            {{ $item->producto?->denominacion ?? 'Producto eliminado' }}
                         </h3>
 
                         <p>
                             <strong>Tienda:</strong>
-                            {{ $item->tienda->nombre }}
+                            {{ $item->tienda?->nombre ?? 'Tienda eliminada' }}
                         </p>
 
                         <p>
@@ -82,7 +86,7 @@
         {{-- Importe total consolidado de toda la reserva --}}
         <div class="carrito-total">
             <span>
-                Total
+                {{ auth()->user()->hasRole('gestor') ? 'Total de tus tiendas' : 'Total' }}
             </span>
 
             <strong>

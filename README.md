@@ -1,89 +1,120 @@
 # ClickBarrio - Las Tiendas del Barrio
 
-Aplicación web hecha con Laravel 12 para gestionar las tiendas del barrio, ver sus productos, hacer la compra en un carrito multi-tienda y reservar pedidos generando las facturas y comprobantes en PDF automáticamente.
+Aplicación web desarrollada con **Laravel 12** para gestionar comercios locales del barrio, consultar su catálogo por tiendas o categorías, realizar compras en un carrito multi-tienda, descontar stock bajo transacciones seguras y descargar comprobantes de reserva en formato PDF.
 
-## Versión desplegada en producción
+---
 
-La aplicación está desplegada y operativa en Railway para su revisión directa sin necesidad de instalación local:
+## 1. Versión desplegada en producción
+
+La aplicación está desplegada y operativa para su revisión directa sin necesidad de instalación local:
 
 - **URL de acceso:** [https://clickbarrio-production.up.railway.app/](https://clickbarrio-production.up.railway.app/)
-- *(Puedes iniciar sesión directamente usando cualquiera de las cuentas de prueba indicadas en la sección [Usuarios de prueba](#usuarios-de-prueba)).*
+- *(Puedes iniciar sesión directamente usando cualquiera de las cuentas indicadas en la sección [Usuarios de prueba](#7-usuarios-de-prueba)).*
 
-## Qué hace la aplicación
+---
 
-- **Diferentes tipos de usuario (roles):**
-  - **Administrador:** Puede gestionar todos los usuarios, categorías, tiendas y ver todas las reservas que se hacen en la web.
-  - **Gestor:** Administra su propia tienda (o tiendas asignadas), controla el stock, cambia precios y revisa los pedidos que le llegan.
-  - **Cliente:** Puede mirar productos por tienda o categoría, añadir cosas de varias tiendas al mismo carrito, hacer su reserva y descargar el comprobante en PDF.
-- **Carrito y reservas seguras:** Antes de confirmar una reserva, el sistema comprueba que haya stock suficiente y usa transacciones de base de datos para que no se quede nada a medias si ocurre algún fallo.
-- **Correos automáticos y PDFs:**
-  - Cuando un cliente hace un pedido, le llega un correo de confirmación con sus productos agrupados por tienda y un PDF adjunto generado con DomPDF.
-  - A cada tienda implicada en la compra le llega también su propio correo avisando del pedido con un PDF que incluye solo los productos de su comercio.
-- **Documentación del código:** Todo el código está comentado con PHPDoc y generado en web dentro de `docs/api/index.html`.
+## 2. Funcionalidades principales y ayuda en línea
 
-## Qué necesitas tener instalado (para ejecución en local)
+- **Control de acceso por roles:**
+  - **Administrador:** Gestiona usuarios, roles, categorías, tiendas, catálogo maestro de productos y supervisa todas las reservas e ingresos globales.
+  - **Gestor:** Administra sus tiendas asignadas, incorpora productos a su catálogo, ajusta precios y stock, consulta ingresos y visualiza exclusivamente las líneas de reserva correspondientes a sus establecimientos.
+  - **Cliente (Usuario):** Filtra el catálogo por categorías o tiendas, añade artículos de distintos comercios a un mismo carrito, confirma su reserva con descuento automático de stock y descarga el justificante en PDF desde *Mis compras / Reservas*.
+- **Ayuda en línea integrada en la aplicación:** Accesible desde toda la plataforma en la ruta **`/ayuda`** (y desde el botón **Ayuda** de la portada, el panel de control y la cabecera), con guía paso a paso diferenciada para **Cliente**, **Gestor** y **Administrador**.
+- **Documentación técnica del código (PHPDoc):** Generada con phpDocumentor en **`docs/api/index.html`**.
 
-- PHP 8.2 o superior
-- Composer
-- Node.js y NPM (opcional: los assets compilados ya se incluyen en `public/build/`)
-- Un entorno local con MySQL o MariaDB (XAMPP, Laragon, MAMP o similar)
+---
 
-## Preparación de la Base de Datos (válido para Windows, macOS y Linux)
+## 3. Requisitos previos (Windows y Linux)
 
-El archivo `.env.example` viene configurado para conectarse con un usuario específico (`click_user`) con privilegios limitados sobre la base de datos `click`:
+- **PHP 8.2 o superior** (con extensiones `pdo_mysql`, `sqlite3`, `pdo_sqlite`, `mbstring`, `openssl`, `gd` y `fileinfo`).
+- **Servidor web y motor MySQL / MariaDB:** XAMPP, Laragon o LAMP.
+- **Composer** (gestor de dependencias PHP).
+- **Node.js y NPM** *(opcional: los recursos compilados ya se incluyen en `public/build/`)*.
 
-- **Opción recomendada (usando los scripts SQL incluidos):**
-  1. Abre **phpMyAdmin** (`http://localhost/phpmyadmin`) con `root`.
-  2. Importa primero **`01_creacion.sql`** (crea la base de datos `click`, todas las tablas y el usuario `click_user` con contraseña `ClickBarrio2026*`).
-  3. Importa después **`02_llenado.sql`** para cargar las categorías, tiendas, productos, precios, stock y usuarios de prueba.
-- **Opción alternativa (migraciones de Laravel):** Si prefieres usar `php artisan migrate:fresh --seed`, pon temporalmente `DB_USERNAME=root` y `DB_PASSWORD=` en el `.env` para crear las tablas y vuelve a dejar `click_user` después.
+---
 
-## Instalación paso a paso según tu sistema operativo
+## 4. Creación y preparación de la Base de Datos (Windows y Linux)
 
-### En Windows (usando XAMPP o Laragon)
+Antes de arrancar la aplicación en local es necesario crear la base de datos **`click`** en MySQL/MariaDB. Puedes hacerlo mediante consola MySQL o desde **phpMyAdmin** (`http://localhost/phpmyadmin`):
 
-1. Instala XAMPP o Laragon (con PHP 8.2 o superior) y Composer.
-2. Arranca Apache y MySQL desde el panel de control e importa `01_creacion.sql` y `02_llenado.sql` en phpMyAdmin (`http://localhost/phpmyadmin`).
-3. Abre la terminal (PowerShell, Git Bash o CMD) dentro de la carpeta del proyecto (`click/`):
-   ```bash
+### Paso A: Crear la base de datos y el usuario restringido
+
+Ejecuta las siguientes sentencias SQL en la pestaña **SQL** de phpMyAdmin o desde el cliente `mysql -u root`:
+
+```sql
+CREATE DATABASE IF NOT EXISTS click
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'click_user'@'127.0.0.1' IDENTIFIED BY 'ClickBarrio2026*';
+CREATE USER IF NOT EXISTS 'click_user'@'localhost' IDENTIFIED BY 'ClickBarrio2026*';
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON `click`.* TO 'click_user'@'127.0.0.1';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `click`.* TO 'click_user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+### Paso B: Poblar tablas y datos de demostración
+
+Elige una de estas dos opciones:
+
+- **Opción 1 — Mediante scripts SQL incluidos:**
+  1. Selecciona la base de datos `click` en phpMyAdmin.
+  2. Importa **`01_creacion.sql`** (estructura de tablas) y a continuación **`02_llenado.sql`** (datos iniciales).
+- **Opción 2 — Mediante migraciones y seeders de Laravel (recomendado):**
+  1. Configura temporalmente `DB_USERNAME=root` y `DB_PASSWORD=` en el archivo `.env`.
+  2. Ejecuta:
+     ```bash
+     php artisan migrate:fresh --seed
+     ```
+     *(Este comando crea todas las tablas, carga los usuarios/tiendas de demostración y genera automáticamente las 25 imágenes de los productos en `storage/app/public/productos/` y `public/storage/productos/`).*
+  3. Vuelve a dejar `DB_USERNAME=click_user` y `DB_PASSWORD=ClickBarrio2026*` en `.env` para que la aplicación opere con privilegios restringidos.
+
+---
+
+## 5. Instalación paso a paso por sistema operativo
+
+### 5.1. Instalación en Windows (XAMPP o Laragon)
+
+1. Instala **XAMPP** (con PHP >= 8.2) y **Composer** para Windows.
+2. Abre el panel de control de XAMPP e inicia los servicios **Apache** y **MySQL**.
+3. Copia o clona la carpeta del proyecto `click` dentro de `C:\xampp\htdocs\Proyecto\click`.
+4. Crea la base de datos `click` siguiendo los pasos de la [Sección 4](#4-creación-y-preparación-de-la-base-de-datos-windows-y-linux).
+5. Abre **PowerShell** o **CMD** dentro de la carpeta del proyecto (`cd C:\xampp\htdocs\Proyecto\click`) y ejecuta:
+   ```powershell
    composer install
    copy .env.example .env
    php artisan key:generate
+   php artisan migrate:fresh --seed
    php artisan storage:link
    php artisan serve
    ```
-4. Abre `http://127.0.0.1:8000` en tu navegador.
+6. Abre en tu navegador: **`http://127.0.0.1:8000`** (o vía Apache en `http://localhost/Proyecto/click/public`).
 
-### En macOS (usando MAMP, XAMPP o Homebrew)
+### 5.2. Instalación en Linux (Ubuntu 22.04 + XAMPP / LAMP)
 
-1. Arranca MySQL e importa `01_creacion.sql` y `02_llenado.sql` en phpMyAdmin.
-2. Abre la Terminal dentro de la carpeta del proyecto (`click/`) y ejecuta:
+1. Instala **XAMPP para Linux** (`/opt/lampp`) y **Composer**.
+2. Arranca los servicios de XAMPP desde la terminal:
+   ```bash
+   sudo /opt/lampp/lampp start
+   ```
+3. Sitúate en la carpeta del proyecto (`/opt/lampp/htdocs/Proyecto/click`). Puedes utilizar el script automatizado **`./desplegar.sh`** (o el lanzador **`Instalador.desktop`**) o ejecutar los comandos manualmente:
    ```bash
    composer install
    cp .env.example .env
    php artisan key:generate
    chmod -R 775 storage bootstrap/cache
+   php artisan migrate:fresh --seed
    php artisan storage:link
    php artisan serve
    ```
-3. Entra en `http://127.0.0.1:8000`.
+4. Abre en tu navegador: **`http://127.0.0.1:8000`**.
 
-### En Linux (Ubuntu / Debian con XAMPP)
+---
 
-1. Puedes usar el lanzador gráfico **`Instalador.desktop`** o ejecutar **`./desplegar.sh`** en la raíz de `click/`, o bien hacerlo paso a paso desde la terminal (tras importar `01_creacion.sql` y `02_llenado.sql` en phpMyAdmin):
-   ```bash
-   composer install
-   cp .env.example .env
-   php artisan key:generate
-   chmod -R 775 storage bootstrap/cache
-   php artisan storage:link
-   php artisan serve
-   ```
-2. Abre `http://127.0.0.1:8000` en el navegador.
+## 6. Configuración de correo electrónico (Log / Mailtrap)
 
-## Correos electrónicos y Mailtrap
-
-Por defecto el proyecto viene configurado con `MAIL_MAILER=log` para que los correos y PDFs adjuntos se registren en `storage/logs/laravel.log` sin dar errores si no hay conexión SMTP. Si quieres verlos en bandeja web con **Mailtrap**, cambia estos valores en `.env`:
+Por defecto, `.env.example` utiliza `MAIL_MAILER=log` para registrar los correos de confirmación y sus PDF adjuntos en `storage/logs/laravel.log` sin requerir conexión externa. Para probar el envío real mediante **Mailtrap**, edita estas variables en `.env` y ejecuta `php artisan config:clear`:
 
 ```ini
 MAIL_MAILER=smtp
@@ -93,27 +124,36 @@ MAIL_USERNAME=tu_usuario_mailtrap
 MAIL_PASSWORD=tu_password_mailtrap
 ```
 
-Cuando guardes los cambios, limpia la caché de configuración:
-```bash
-php artisan config:clear
-```
+---
 
-## Usuarios de prueba
+## 7. Usuarios de prueba
 
-Tanto en la versión desplegada como al importar `02_llenado.sql` (o ejecutar los seeders), se crean las siguientes cuentas listas para probar cada rol (todas con contraseña **`password`**):
+Tras ejecutar los seeders o importar los datos iniciales, dispones de las siguientes cuentas (todas con contraseña **`password`**):
 
-- **Administrador:** `admin@gmail.com` | Contraseña: `password` (Acceso total a toda la aplicación)
-- **Gestor de Tienda:** `gestor1@gmail.com` hasta `gestor20@gmail.com` | Contraseña: `password` (Gestiona su tienda o tiendas asignadas, precios, stock y pedidos)
-- **Cliente principal:** `usuario@gmail.com` (y `user1@gmail.com` hasta `user5@gmail.com`) | Contraseña: `password` (Compras en carrito multi-tienda, reservas y descarga de PDF)
+| Perfil | Correo electrónico | Contraseña | Permisos principales |
+| :--- | :--- | :--- | :--- |
+| **Administrador** | `admin@gmail.com` | `password` | Gestión global de usuarios, categorías, tiendas, productos, reservas e ingresos. |
+| **Gestor de Tienda** | `gestor1@gmail.com` .. `gestor20@gmail.com` | `password` | Gestión de sus tiendas, precios, stock, ingresos y sus líneas de reserva. |
+| **Cliente (Usuario)** | `usuario@gmail.com` (`user1@gmail.com` .. `user5@gmail.com`) | `password` | Exploración del catálogo, carrito multi-tienda, reservas y descarga de PDF. |
 
-## Ejecutar los tests
+---
 
-El proyecto tiene 45 pruebas unitarias y de integración en `tests/Unit` y `tests/Feature`. Para lanzarlas todas en local:
+## 8. Ejecución de pruebas automatizadas (PHPUnit)
+
+La suite incluye **46 pruebas automatizadas** (10 pruebas unitarias sobre los modelos propios de la aplicación en `tests/Unit/` y 36 pruebas de integración en `tests/Feature/`, incluyendo el flujo completo carrito multi-tienda -> reserva -> descuento de stock -> aislamiento de gestor -> PDF).
+
+Los tests utilizan **SQLite en memoria** (`phpunit.xml`), por lo que no alteran la base de datos MySQL de trabajo:
+
 ```bash
 php artisan test
 ```
-*(Nota: Si los tests modifican la estructura de tablas durante la ejecución, asegúrate de tener `DB_USERNAME=root` en tu `.env` local o de que `click_user` disponga de permisos de creación de tablas).*
 
-## Ver la documentación del código
+---
 
-Para consultar la explicación de las clases, controladores, modelos y seeders del proyecto, abre en tu navegador el archivo `docs/api/index.html`.
+## 9. Documentación técnica (PHPDoc)
+
+La documentación técnica de clases, controladores, modelos y seeders se encuentra generada en **`docs/api/index.html`**. Para regenerarla tras modificar código:
+
+```bash
+php phpDocumentor.phar run -d . -t docs/api --ignore "vendor/"
+```
