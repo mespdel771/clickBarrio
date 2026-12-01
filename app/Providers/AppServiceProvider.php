@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +31,21 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
+        }
+
+        // Normaliza rutas de imágenes de productos si aún no incluyen el prefijo 'productos/'
+        try {
+            if (Schema::hasTable('productos')) {
+                DB::table('productos')
+                    ->whereNotNull('imagen')
+                    ->where('imagen', '!=', '')
+                    ->where('imagen', 'not like', 'productos/%')
+                    ->update([
+                        'imagen' => DB::raw("CONCAT('productos/', imagen)"),
+                    ]);
+            }
+        } catch (\Throwable $e) {
+            // Ignora de forma segura durante comandos sin conexión a BD (ej. tests)
         }
     }
 }
