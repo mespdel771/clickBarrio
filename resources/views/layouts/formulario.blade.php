@@ -60,12 +60,13 @@
                 @endif
             @endauth
 
-            {{-- Enlace a la ayuda en línea (se oculta si ya estás dentro de la página de ayuda) --}}
-            @if(!request()->routeIs('ayuda.index'))
-                <a href="{{ route('ayuda.index') }}" class="boton-volver">
-                    Ayuda
-                </a>
-            @endif
+          {{-- Enlace a la ayuda en línea (solo visible en el panel principal) --}}
+                @if(request()->routeIs('dashboard'))
+                    <a href="{{ route('ayuda.index') }}" class="boton-volver">
+                       Ayuda
+                     </a>
+                @endif
+
 
             {{-- Enlace directo al Panel de Control o a la portada según si hay sesión iniciada --}}
             @auth
