@@ -77,7 +77,7 @@
                 <strong>Añadir productos al carrito multi-tienda:</strong> Dentro de cada tienda puedes elegir la cantidad deseada (respetando el stock disponible) y pulsar <em>Añadir al carrito</em>. El carrito permite combinar artículos de varias tiendas distintas en un mismo pedido y modificar cantidades o eliminar líneas.
             </li>
             <li>
-                <strong>Confirmar reserva y descargar comprobante en PDF:</strong> Al confirmar la compra, el sistema verifica en tiempo real el stock bajo transacción, descuenta las unidades y envía un correo de confirmación con el resumen en PDF adjunto. Además, en <strong>Mis Reservas</strong> puedes consultar todo tu historial y pulsar <strong>Descargar PDF</strong> en cualquier pedido.
+                <strong>Confirmar reserva y descargar comprobante en PDF:</strong> Al confirmar la compra, el sistema verifica en tiempo real el stock disponible, descuenta las unidades y envía un correo de confirmación con el resumen en PDF adjunto. Además, en <strong>Mis Reservas</strong> puedes consultar todo tu historial y pulsar <strong>Descargar PDF</strong> en cualquier pedido.
             </li>
             <li>
                 <strong>Gestión de perfil:</strong> Desde el botón <em>Perfil</em> en la barra superior puedes modificar tu nombre, correo electrónico, contraseña o dar de baja tu cuenta.
@@ -105,7 +105,7 @@
     </section>
 
     {{-- SECCIÓN 4: ADMINISTRADOR --}}
-    <section id="perfil-admin" style="margin-bottom: 2rem; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 12px; background: #f9fafb;">
+    <section id="perfil-admin" style="margin-bottom: 1rem; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 12px; background: #f9fafb;">
         <h3 style="margin-top: 0; color: #7c3aed;">
             4. Funcionamiento para el perfil: Administrador
         </h3>
@@ -124,16 +124,6 @@
                 <strong>Supervisión global:</strong> Acceso completo a todas las reservas del barrio e ingresos desglosados por establecimiento.
             </li>
         </ol>
-    </section>
-
-    {{-- DOCUMENTACIÓN TÉCNICA --}}
-    <section style="padding: 1.25rem; border-left: 4px solid #2563eb; background: #eff6ff; border-radius: 8px;">
-        <h4 style="margin-top: 0; color: #1e40af;">
-            Documentación técnica del código
-        </h4>
-        <p style="margin-bottom: 0;">
-            La documentación técnica de arquitectura, controladores, modelos y seeders generada con <strong>phpDocumentor</strong> está disponible en <code>/docs/api/index.html</code>.
-        </p>
     </section>
 
 @endsection
