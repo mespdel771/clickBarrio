@@ -8,7 +8,7 @@ Aplicación web desarrollada con **Laravel 12** para gestionar comercios locales
 
 La aplicación está desplegada y operativa para su revisión directa sin necesidad de instalación local:
 
-- **URL de acceso:** [https://clickbarrio-production.up.railway.app/](https://clickbarrio-production.up.railway.app/)
+- **URL de acceso:** [https://railway.app](https://railway.app)
 - *(Puedes iniciar sesión directamente usando cualquiera de las cuentas indicadas en la sección [Usuarios de prueba](#7-usuarios-de-prueba)).*
 
 ---
@@ -16,20 +16,23 @@ La aplicación está desplegada y operativa para su revisión directa sin necesi
 ## 2. Funcionalidades principales y ayuda en línea
 
 - **Control de acceso por roles:**
-  - **Administrador:** Gestiona usuarios, roles, categorías, tiendas, catálogo maestro de productos y supervisa todas las reservas e ingresos globales.
-  - **Gestor:** Administra sus tiendas asignadas, incorpora productos a su catálogo, ajusta precios y stock, consulta ingresos y visualiza exclusivamente las líneas de reserva correspondientes a sus establecimientos.
+  - **Administrador:** Gestiona usuarios, roles, categorías, tiendas, catálogo maestro de productos y supervisa todas las reservas e ingresos globales (incluyendo ranking TOP 10).
+  - **Gestor:** Administra sus tiendas asignadas, incorpora productos a su catálogo, ajusta precios y stock, consulta el ranking TOP 10 de ingresos y visualiza exclusivamente las líneas de reserva correspondientes a sus establecimientos.
   - **Cliente (Usuario):** Filtra el catálogo por categorías o tiendas, añade artículos de distintos comercios a un mismo carrito, confirma su reserva con descuento automático de stock y descarga el justificante en PDF desde *Mis compras / Reservas*.
 - **Ayuda en línea integrada en la aplicación:** Accesible desde toda la plataforma en la ruta **`/ayuda`** (y desde el botón **Ayuda** de la portada, el panel de control y la cabecera), con guía paso a paso diferenciada para **Cliente**, **Gestor** y **Administrador**.
 - **Documentación técnica del código (PHPDoc):** Generada con phpDocumentor en **`docs/api/index.html`**.
 
 ---
 
-## 3. Requisitos previos (Windows y Linux)
+## 3. Requisitos previos, versiones y enlaces oficiales de descarga
+
+Para desplegar la aplicación en un entorno local (Windows o Linux) se requieren los siguientes componentes y versiones:
 
 - **PHP 8.2 o superior** (con extensiones `pdo_mysql`, `sqlite3`, `pdo_sqlite`, `mbstring`, `openssl`, `gd` y `fileinfo`).
-- **Servidor web y motor MySQL / MariaDB:** XAMPP, Laragon o LAMP.
-- **Composer** (gestor de dependencias PHP).
-- **Node.js y NPM** *(opcional: los recursos compilados ya se incluyen en `public/build/`)*.
+- **MariaDB 10.4+ o MySQL 8.0+** (motor de base de datos relacional).
+- **XAMPP (Apache + MariaDB + PHP + phpMyAdmin):** Descarga oficial en [https://apachefriends.org](https://apachefriends.org)
+- **Composer 2.x** (gestor de dependencias PHP): Descarga oficial en [https://getcomposer.org](https://getcomposer.org)
+- **Node.js 20 LTS y NPM 10+** *(opcional: los recursos compilados ya se incluyen en `public/build/`)*: Descarga oficial en [https://nodejs.org](https://nodejs.org)
 
 ---
 
@@ -58,7 +61,7 @@ FLUSH PRIVILEGES;
 
 Elige una de estas dos opciones:
 
-- **Opción 1 — Mediante scripts SQL incluidos:**
+- **Opción 1 — Mediante scripts SQL incluidos (sin comandos):**
   1. Selecciona la base de datos `click` en phpMyAdmin.
   2. Importa **`01_creacion.sql`** (estructura de tablas) y a continuación **`02_llenado.sql`** (datos iniciales).
 - **Opción 2 — Mediante migraciones y seeders de Laravel (recomendado):**
@@ -67,16 +70,16 @@ Elige una de estas dos opciones:
      ```bash
      php artisan migrate:fresh --seed
      ```
-     *(Este comando crea todas las tablas, carga los usuarios/tiendas de demostración y genera automáticamente las 25 imágenes de los productos en `storage/app/public/productos/` y `public/storage/productos/`).*
+     *(Este comando crea todas las tablas, carga los usuarios/tiendas de demostración y genera automáticamente las 25 imágenes de los productos).*
   3. Vuelve a dejar `DB_USERNAME=click_user` y `DB_PASSWORD=ClickBarrio2026*` en `.env` para que la aplicación opere con privilegios restringidos.
 
 ---
 
 ## 5. Instalación paso a paso por sistema operativo
 
-### 5.1. Instalación en Windows (XAMPP o Laragon)
+### 5.1. Instalación en Windows (XAMPP)
 
-1. Instala **XAMPP** (con PHP >= 8.2) y **Composer** para Windows.
+1. Descarga e instala **XAMPP** (PHP >= 8.2) y **Composer 2.x** desde los enlaces oficiales de la [Sección 3](#3-requisitos-previos-versiones-y-enlaces-oficiales-de-descarga).
 2. Abre el panel de control de XAMPP e inicia los servicios **Apache** y **MySQL**.
 3. Copia o clona la carpeta del proyecto `click` dentro de `C:\xampp\htdocs\Proyecto\click`.
 4. Crea la base de datos `click` siguiendo los pasos de la [Sección 4](#4-creación-y-preparación-de-la-base-de-datos-windows-y-linux).
@@ -93,7 +96,7 @@ Elige una de estas dos opciones:
 
 ### 5.2. Instalación en Linux (Ubuntu 22.04 + XAMPP / LAMP)
 
-1. Instala **XAMPP para Linux** (`/opt/lampp`) y **Composer**.
+1. Descarga e instala **XAMPP para Linux** (`/opt/lampp`) y **Composer 2.x** desde los enlaces oficiales de la [Sección 3](#3-requisitos-previos-versiones-y-enlaces-oficiales-de-descarga).
 2. Arranca los servicios de XAMPP desde la terminal:
    ```bash
    sudo /opt/lampp/lampp start
@@ -107,9 +110,6 @@ Elige una de estas dos opciones:
    php artisan migrate:fresh --seed
    php artisan storage:link
    php artisan serve
-   ```
-4. Abre en tu navegador: **`http://127.0.0.1:8000`**.
-
 ---
 
 ## 6. Configuración de correo electrónico (Log / Mailtrap)
@@ -155,5 +155,26 @@ php artisan test
 La documentación técnica de clases, controladores, modelos y seeders se encuentra generada en **`docs/api/index.html`**. Para regenerarla tras modificar código:
 
 ```bash
+rm -rf docs/api
 php phpDocumentor.phar run -d . -t docs/api --ignore "vendor/"
 ```
+
+---
+
+## 10. Estructura de carpetas y ficheros del proyecto
+
+| Ruta / Fichero | Propósito dentro de la aplicación |
+| :--- | :--- |
+| `app/Http/Controllers/` | Controladores principales (`TiendaController`, `ProductoController`, `CategoriaController`, `CarritoController`, `ReservaController`, `IngresoController`, `UserController`, `DashboardController`). |
+| `app/Models/` | Modelos Eloquent, relaciones y accessors calculados (`User`, `Tienda`, `Producto`, `Categoria`, `Carrito`, `CarritoItem`, `Reserva`, `ReservaItem`, `Stock`, `Precio`). |
+| `app/Mail/` | Clases Mailable (`ReservaUsuarioMail`, `ReservaTiendaMail`) que envían notificaciones y adjuntan los comprobantes PDF. |
+| `app/Policies/` | Políticas de autorización por rol (`ProductoPolicy`, `TiendaPolicy`, etc.). |
+| `database/migrations/` | Definición del esquema relacional de tablas, claves foráneas e índices. |
+| `database/seeders/` | Carga inicial de roles, categorías, tiendas, usuarios, productos (con generación automática de imágenes) y stock. |
+| `resources/views/` | Plantillas Blade organizadas por módulo (`tiendas/`, `productos/`, `categorias/`, `carrito/`, `reservas/`, `ingresos/`, `usuarios/`, `ayuda/`, `pdf/`, `emails/`). |
+| `public/imagen/productos/` | Recursos gráficos de demostración del catálogo de productos. |
+| `routes/web.php` | Definición de todas las rutas HTTP protegidas por middleware `auth` y `role`. |
+| `tests/Unit/` | Batería de 10 pruebas unitarias sobre los modelos y lógica propia de ClickBarrio. |
+| `tests/Feature/` | Batería de pruebas de integración end-to-end (roles, validaciones, carrito multi-tienda, reserva, descuento de stock y PDF). |
+| `01_creacion.sql` / `02_llenado.sql` | Scripts SQL alternativos para crear la base de datos `click`, el usuario restringido `click_user` y poblar datos. |
+| `docs/api/` | Documentación técnica del código fuente generada con phpDocumentor. |

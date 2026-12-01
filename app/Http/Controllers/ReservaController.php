@@ -241,11 +241,10 @@ class ReservaController extends Controller
             $reserva = $resultado['reserva'];
             $reserva->load(['user', 'items.producto', 'items.tienda']);
 
+                       // Envío de correos protegido para no interrumpir la compra ni superar los 3 segundos
             try {
                 Mail::to($reserva->user->email)
                     ->send(new ReservaUsuarioMail($reserva));
-
-                sleep(1);
 
                 $porTienda = $reserva->items->groupBy('tienda_id');
 
@@ -255,8 +254,6 @@ class ReservaController extends Controller
                     if ($tienda && $tienda->email) {
                         Mail::to($tienda->email)
                             ->send(new \App\Mail\ReservaTiendaMail($items, $tienda, $reserva));
-
-                        sleep(1);
                     }
                 }
             } catch (\Throwable $mailError) {
@@ -274,9 +271,13 @@ class ReservaController extends Controller
                 ->with('success', $msg);
 
         } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Error al procesar reserva: ' . $e->getMessage());
+
             return redirect()
-                ->route('carrito.index')->with('error', 'No se pudo procesar la compra: ' . $e->getMessage());
+                ->route('carrito.index')
+                ->with('error', 'No se pudo procesar la reserva. Comprueba el stock disponible e inténtalo de nuevo.');
         }
+
     }
 }
 

@@ -223,12 +223,12 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Http\\Controllers\\IngresoController",
             "name": "IngresoController",
-            "summary": "Controlador\u0020encargado\u0020de\u0020gestionar\u0020la\u0020consulta\u0020y\u0020c\u00E1lculo\u0020de\u0020ingresos\u0020de\u0020la\u0020plataforma.",
+            "summary": "Controlador\u0020encargado\u0020de\u0020gestionar\u0020la\u0020consulta\u0020y\u0020c\u00E1lculo\u0020del\u0020TOP\u002010\u0020de\u0020ingresos\u0020de\u0020la\u0020plataforma.",
             "url": "classes/App-Http-Controllers-IngresoController.html"
         },                {
             "fqsen": "\\App\\Http\\Controllers\\IngresoController\u003A\u003Aindex\u0028\u0029",
             "name": "index",
-            "summary": "Muestra\u0020el\u0020resumen\u0020de\u0020ingresos\u0020\u0028totales,\u0020por\u0020tienda,\u0020por\u0020producto\u0020y\u0020por\u0020cliente\u0029\nfiltrado\u0020seg\u00FAn\u0020el\u0020rol\u0020del\u0020usuario\u0020autenticado\u003A\n\u002D\u0020Administrador\u003A\u0020visualiza\u0020todos\u0020los\u0020ingresos\u0020globales\u0020del\u0020sistema.",
+            "summary": "Muestra\u0020el\u0020resumen\u0020de\u0020ingresos\u0020totales\u0020y\u0020el\u0020ranking\u0020TOP\u002010\u0020\u0028por\u0020tienda,\u0020por\u0020producto\u0020y\u0020por\u0020cliente\u0029\nfiltrado\u0020seg\u00FAn\u0020el\u0020rol\u0020del\u0020usuario\u0020autenticado\u003A\n\u002D\u0020Administrador\u003A\u0020visualiza\u0020todos\u0020los\u0020ingresos\u0020globales\u0020del\u0020sistema.",
             "url": "classes/App-Http-Controllers-IngresoController.html#method_index"
         },                {
             "fqsen": "\\App\\Http\\Controllers\\PrecioController",
@@ -933,12 +933,12 @@ Search.appendIndex(
         },                {
             "fqsen": "\\App\\Providers\\AppServiceProvider\u003A\u003Aregister\u0028\u0029",
             "name": "register",
-            "summary": "Registra\u0020cualquier\u0020servicio\u0020o\u0020dependencia\u0020en\u0020el\u0020contenedor\u0020de\u0020Laravel.",
+            "summary": "",
             "url": "classes/App-Providers-AppServiceProvider.html#method_register"
         },                {
             "fqsen": "\\App\\Providers\\AppServiceProvider\u003A\u003Aboot\u0028\u0029",
             "name": "boot",
-            "summary": "Inicializa\u0020y\u0020ejecuta\u0020configuraciones\u0020globales\u0020al\u0020arrancar\u0020la\u0020aplicaci\u00F3n.",
+            "summary": "",
             "url": "classes/App-Providers-AppServiceProvider.html#method_boot"
         },                {
             "fqsen": "\\App\\Services\\CheckoutService",

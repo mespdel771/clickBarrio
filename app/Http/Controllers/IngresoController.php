@@ -6,12 +6,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
- * Controlador encargado de gestionar la consulta y cálculo de ingresos de la plataforma.
+ * Controlador encargado de gestionar la consulta y cálculo del TOP 10 de ingresos de la plataforma.
  */
 class IngresoController extends Controller
 {
     /**
-     * Muestra el resumen de ingresos (totales, por tienda, por producto y por cliente)
+     * Muestra el resumen de ingresos totales y el ranking TOP 10 (por tienda, por producto y por cliente)
      * filtrado según el rol del usuario autenticado:
      * - Administrador: visualiza todos los ingresos globales del sistema.
      * - Gestor: visualiza únicamente los ingresos generados por sus propias tiendas.
@@ -20,17 +20,14 @@ class IngresoController extends Controller
      */
     public function index(): View
     {
-        // Obtiene el usuario autenticado.
         $user = auth()->user();
 
-        // Administrador puede consultar todos los ingresos
+        // Administrador puede consultar todos los ingresos globales (TOP 10)
         if ($user->hasRole('administrador')) {
 
-            // Calcula los ingresos totales.
             $totalIngresos = DB::table('reserva_items')
                 ->sum(DB::raw('cantidad * precio'));
 
-            // Calcula los ingresos por tiendas.
             $ingresosPorTienda = DB::table('reserva_items')
                 ->join('tiendas', 'reserva_items.tienda_id', '=', 'tiendas.id')
                 ->select(
@@ -40,9 +37,9 @@ class IngresoController extends Controller
                 )
                 ->groupBy('tiendas.id', 'tiendas.nombre')
                 ->orderByDesc('total')
+                ->limit(10)
                 ->get();
 
-            // Calcula los ingresos por productos.
             $ingresosPorProducto = DB::table('reserva_items')
                 ->join('productos', 'reserva_items.producto_id', '=', 'productos.id')
                 ->select(
@@ -52,9 +49,9 @@ class IngresoController extends Controller
                 )
                 ->groupBy('productos.id', 'productos.denominacion')
                 ->orderByDesc('total')
+                ->limit(10)
                 ->get();
 
-            // Obtiene los clientes y su gasto total.
             $clientes = DB::table('reserva_items')
                 ->join('reservas', 'reserva_items.reserva_id', '=', 'reservas.id')
                 ->join('users', 'reservas.user_id', '=', 'users.id')
@@ -65,9 +62,9 @@ class IngresoController extends Controller
                 )
                 ->groupBy('users.id', 'users.name')
                 ->orderByDesc('total_gastado')
+                ->limit(10)
                 ->get();
 
-            // Envía los datos a la vista.
             return view('ingresos.index', compact(
                 'totalIngresos',
                 'ingresosPorTienda',
@@ -76,7 +73,7 @@ class IngresoController extends Controller
             ));
         }
 
-        // Gestor solo consulta los ingresos de su tienda o tiendas
+        // Gestor solo consulta los ingresos de su tienda o tiendas (TOP 10)
         if ($user->hasRole('gestor')) {
 
             $tiendas = DB::table('tiendas')
@@ -98,6 +95,7 @@ class IngresoController extends Controller
                 )
                 ->groupBy('tiendas.id', 'tiendas.nombre')
                 ->orderByDesc('total')
+                ->limit(10)
                 ->get();
 
             $ingresosPorProducto = DB::table('reserva_items')
@@ -110,9 +108,9 @@ class IngresoController extends Controller
                 )
                 ->groupBy('productos.id', 'productos.denominacion')
                 ->orderByDesc('total')
+                ->limit(10)
                 ->get();
 
-            // Obtiene clientes con el total gastado en las tiendas seleccionadas.
             $clientes = DB::table('reserva_items')
                 ->join('reservas', 'reserva_items.reserva_id', '=', 'reservas.id')
                 ->join('users', 'reservas.user_id', '=', 'users.id')
@@ -124,6 +122,7 @@ class IngresoController extends Controller
                 )
                 ->groupBy('users.id', 'users.name')
                 ->orderByDesc('total_gastado')
+                ->limit(10)
                 ->get();
 
             return view('ingresos.index', compact(

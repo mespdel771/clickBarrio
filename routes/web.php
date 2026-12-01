@@ -1,4 +1,9 @@
 <?php
+/**
+ * Definición de todas las rutas web de la aplicación ClickBarrio,
+ * organizadas por nivel de acceso y rol (invitado, usuario, gestor y administrador).
+ */
+
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
